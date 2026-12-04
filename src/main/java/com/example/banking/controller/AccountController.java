@@ -1,5 +1,7 @@
 package com.example.banking.controller;
 
+import com.example.banking.dto.AccountRequest;
+import com.example.banking.dto.AccountResponse;
 import com.example.banking.entity.Account;
 import com.example.banking.service.AccountService;
 import org.springframework.web.bind.annotation.*;
@@ -18,23 +20,24 @@ public class AccountController {
     }
 
     @PostMapping
-    public Account createAccount(@RequestBody Account account) {
-        return accountService.createAccount(account);
+    public AccountResponse createAccount(@RequestBody AccountRequest accountRequest) {
+        return accountService.saveAccount(accountRequest);
     }
 
     @GetMapping
-    public List<Account> getAll() {
+    public List<AccountResponse> getAll() {
+
         return accountService.getAll();
     }
 
     @GetMapping("/{id}")
-    public Optional<Account> findById(@PathVariable Integer id) {
+    public AccountResponse findById(@PathVariable Integer id) {
         return accountService.getAccountById(id);
     }
 
     @PutMapping("/{id}")
-    public Account updateAccount(@PathVariable Integer id,@RequestBody Account account){
-        return accountService.updateAccount(id, account);
+    public AccountResponse updateAccount(@PathVariable Integer id,@RequestBody AccountRequest accountRequest){
+        return accountService.updateAccount(id, accountRequest);
     }
     @DeleteMapping("/{id}")
     public String deleteAccount(@PathVariable Integer id){
