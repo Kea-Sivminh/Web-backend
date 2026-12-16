@@ -4,6 +4,7 @@ import com.example.banking.dto.AccountRequest;
 import com.example.banking.dto.AccountResponse;
 import com.example.banking.entity.Account;
 import com.example.banking.service.AccountService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,7 +21,7 @@ public class AccountController {
     }
 
     @PostMapping
-    public AccountResponse createAccount(@RequestBody AccountRequest accountRequest) {
+    public AccountResponse createAccount(@Valid @RequestBody AccountRequest accountRequest) {
         return accountService.saveAccount(accountRequest);
     }
 
@@ -36,7 +37,7 @@ public class AccountController {
     }
 
     @PutMapping("/{id}")
-    public AccountResponse updateAccount(@PathVariable Integer id,@RequestBody AccountRequest accountRequest){
+    public AccountResponse updateAccount(@PathVariable Integer id,@Valid @RequestBody AccountRequest accountRequest){
         return accountService.updateAccount(id, accountRequest);
     }
     @DeleteMapping("/{id}")

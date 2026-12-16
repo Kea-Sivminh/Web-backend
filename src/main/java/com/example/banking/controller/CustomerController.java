@@ -12,6 +12,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/customers")
 public class CustomerController {
+
     private final CustomerService customerService;
 
     public CustomerController(CustomerService customerService) {
@@ -35,7 +36,9 @@ public class CustomerController {
     }
 
     @PutMapping("/{id}")
-    public CustomerResponse updateCustomer(@PathVariable Long id, @Valid @RequestBody CustomerRequest customerRequest) {
+    public CustomerResponse updateCustomer(
+            @PathVariable Long id,
+            @Valid @RequestBody CustomerRequest customerRequest) {
         return customerService.updateCustomer(id, customerRequest);
     }
 
